@@ -1,0 +1,30 @@
+# The whole project with one command: docker compose up --build
+# Dashboard on http://localhost:8080, API docs on http://localhost:8000/docs
+services:
+  backend:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # Optional, for the operator assistant: taken from the shell or from .env.
+      # Without it the assistant answers with the template explanation.
+      - ANTHROPIC_API_KEY
+    volumes:
+      - results:/app/results   # keeps the trained diagnosis model between runs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/config')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  results:
