@@ -6,3 +6,6 @@ results/
 # TLEs downloaded at runtime (the bundled funcube1.tle stays tracked)
 data/tle/[0-9]*.tle
 data/real/frames/
+
+# API key for docker compose
+.env

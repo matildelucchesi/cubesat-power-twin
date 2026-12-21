@@ -516,7 +516,18 @@ python src/cubesat_twin/degradation.py                # array ageing 2021-2026, 
 python src/cubesat_twin/satnogs.py --since 2023-11-10 --until 2023-11-26 --out data/real/2023  # one past year
 ```
 
-Dashboard (two terminals):
+Dashboard with Docker (one command, no Python or Node needed):
+
+```bash
+docker compose up --build    # dashboard on http://localhost:8080, API docs on http://localhost:8000/docs
+```
+
+One container runs the FastAPI backend, the other serves the built dashboard with nginx and forwards
+`/api` to the backend. The first health check takes longer because it trains the diagnosis model,
+which is then kept in a volume. For the operator assistant, set `ANTHROPIC_API_KEY` in the shell or
+in a `.env` file.
+
+Dashboard for development (two terminals, with live reload):
 
 ```bash
 # 1. backend

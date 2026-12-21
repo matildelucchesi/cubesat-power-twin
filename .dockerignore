@@ -1,0 +1,8 @@
+# Only what the backend image needs.
+*
+!requirements.txt
+!configs
+!data
+!src
+**/__pycache__
+data/real/frames
